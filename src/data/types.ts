@@ -81,6 +81,51 @@ export interface CapitalData {
   availableCapital: number;
 }
 
+export interface TransactionSizeMetrics {
+  averageTransactionSize: number;
+  minTransactionSize: number;
+  maxTransactionSize: number;
+  medianTransactionSize: number;
+  standardDeviation: number;
+  totalTransactionCount: number;
+  transactionSizeDistribution: Array<{
+    sizeRange: string;
+    count: number;
+    percentage: number;
+  }>;
+  sizeTrends: Array<{
+    period: string;
+    averageSize: number;
+    transactionCount: number;
+  }>;
+  largestTransactions: Array<{
+    date: Date;
+    symbol: string;
+    type: string;
+    amount: number;
+  }>;
+  smallestTransactions: Array<{
+    date: Date;
+    symbol: string;
+    type: string;
+    amount: number;
+  }>;
+  sizeByType: Record<string, {
+    averageSize: number;
+    count: number;
+    totalAmount: number;
+  }>;
+  consistencyScore: number; // 0-1, higher means more consistent
+}
+
+export interface TransactionSizeInsight {
+  type: 'trend' | 'anomaly' | 'pattern' | 'warning';
+  title: string;
+  description: string;
+  impact: 'low' | 'medium' | 'high';
+  data?: Record<string, unknown>;
+}
+
 export interface DashboardData {
   transactions: ParsedTransaction[];
   positions: Record<string, Position>;
