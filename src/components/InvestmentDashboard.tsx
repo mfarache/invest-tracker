@@ -6,6 +6,7 @@ import OpenPositions from './OpenPositions';
 import PerformanceCharts from './PerformanceCharts';
 import SymbolTransactionHistory from './SymbolTransactionHistory';
 import PortfolioPerformanceChart from './PortfolioPerformanceChart';
+import TransactionSizeAnalysis from './TransactionSizeAnalysis';
 import CsvUpload from './CsvUpload';
 import { analyzeInvestments } from '../data/InvestmentAnalyzer';
 import { useCsvData } from '../hooks/useCsvData';
@@ -112,8 +113,9 @@ const InvestmentDashboard: React.FC = () => {
               <Tab label="Performance Charts" {...a11yProps(0)} />
               <Tab label="Symbol Performance" {...a11yProps(1)} />
               <Tab label="Open Positions" {...a11yProps(2)} />
-                        <Tab label="Transaction History" {...a11yProps(3)} />
-              <Tab label="Portfolio Performance" {...a11yProps(4)} />
+              <Tab label="Transaction History" {...a11yProps(3)} />
+              <Tab label="Transaction Size Analysis" {...a11yProps(4)} />
+              <Tab label="Portfolio Performance" {...a11yProps(5)} />
             </Tabs>
           </Box>
           
@@ -141,6 +143,10 @@ const InvestmentDashboard: React.FC = () => {
           </TabPanel>
 
           <TabPanel value={tabValue} index={4}>
+            <TransactionSizeAnalysis transactions={results.transactions} />
+          </TabPanel>
+
+          <TabPanel value={tabValue} index={5}>
             <PortfolioPerformanceChart 
               transactions={results.transactions} 
               initialBalance={1}

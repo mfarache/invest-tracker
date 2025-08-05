@@ -1,5 +1,7 @@
 What follows is a sample data of stock operations 
 
+Example output format:
+
 2025-06-27,NVIDIA,Sell,"5,032,25"
 2025-06-27,Boeing,Buy,"-251,00"
 2025-06-27,Boeing,Sell,"5,347,74"
@@ -14,6 +16,6 @@ A stock symbol
 A operation type that can be only Sell or Buy 
 An amount , positive for Sell and negative for Buy. The amount is a string with double quotes as delimiter
 
-Your task is convert data which has the same concepts into this format
+I will provide you with a sample data of stock operations and your task is convert it into the exampleformat
 
-
+This is the data to be converted
