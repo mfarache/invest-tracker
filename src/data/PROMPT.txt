@@ -19,4 +19,3 @@ An amount , positive for Sell and negative for Buy. The amount is a string with 
 I will provide you with a sample data of stock operations and your task is convert it into the exampleformat
 
 This is the data to be converted
-
